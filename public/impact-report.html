@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodShare - SDG Impact Report</title>
+
+    <link rel="stylesheet" href="css/impact-report.css">
+
+    <script src="js/impact-report.js" defer></script>
+
+</head>
+
+<body>
+
+    <header class="report-header">
+
+        <a href="admin.html" class="brand">🥗 FoodShare</a>
+
+        <div class="header-actions">
+
+            <button onclick="window.print()" class="print-btn">
+                Download PDF
+            </button>
+
+            <button id="csvButton" class="csv-btn">
+                Export CSV
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="report-container">
+
+        <section class="report-title">
+
+            <span class="eyebrow">SUSTAINABILITY REPORT</span>
+
+            <h1>FoodShare Impact Report</h1>
+
+            <p>
+                Measuring our contribution towards a
+                hunger-free community.
+            </p>
+
+            <p id="generatedAt" class="generated-date">
+                Loading report...
+            </p>
+
+        </section>
+
+
+        <section class="sdg-banner">
+
+            <div>
+                <span>OUR SUSTAINABLE DEVELOPMENT GOAL</span>
+
+                <h2>SDG 2 – Zero Hunger</h2>
+
+                <p>
+                    FoodShare connects surplus food donors
+                    with people and communities that need food.
+                </p>
+            </div>
+
+            <div class="sdg-icon">🌾</div>
+
+        </section>
+
+
+        <section class="report-section">
+
+            <h2>Platform Impact Overview</h2>
+
+            <div class="impact-grid">
+
+                <div class="impact-card">
+                    <span>🍱</span>
+                    <p>Total Donations</p>
+                    <h3 id="totalDonations">0</h3>
+                </div>
+
+                <div class="impact-card">
+                    <span>✅</span>
+                    <p>Completed Donations</p>
+                    <h3 id="completedDonations">0</h3>
+                </div>
+
+                <div class="impact-card">
+                    <span>👥</span>
+                    <p>Registered Donors</p>
+                    <h3 id="totalDonors">0</h3>
+                </div>
+
+                <div class="impact-card">
+                    <span>🤝</span>
+                    <p>Registered Receivers</p>
+                    <h3 id="totalReceivers">0</h3>
+                </div>
+
+                <div class="impact-card">
+                    <span>📦</span>
+                    <p>Available Donations</p>
+                    <h3 id="availableDonations">0</h3>
+                </div>
+
+                <div class="impact-card">
+                    <span>📋</span>
+                    <p>Total Food Requests</p>
+                    <h3 id="totalRequests">0</h3>
+                </div>
+
+                <div class="impact-card">
+                    <span>🌱</span>
+                    <p>Approved Requests</p>
+                    <h3 id="approvedRequests">0</h3>
+                </div>
+
+                <div class="impact-card">
+                    <span>🔄</span>
+                    <p>Reserved Donations</p>
+                    <h3 id="reservedDonations">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="report-section">
+
+            <h2>Food Quantity Distributed</h2>
+
+            <p class="section-description">
+                Recorded quantity associated with completed donations,
+                grouped by measurement unit.
+            </p>
+
+            <div class="quantity-table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Measurement Unit</th>
+                            <th>Completed Quantity</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="quantityTable">
+
+                        <tr>
+                            <td colspan="2">Loading...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <section class="report-section">
+
+            <h2>Monthly Impact</h2>
+
+            <p class="section-description">
+                Number of completed donations recorded by month.
+            </p>
+
+            <div id="monthlyReport" class="monthly-report">
+
+                Loading monthly data...
+
+            </div>
+
+        </section>
+
+
+        <section class="report-section sdg-description">
+
+            <h2>How FoodShare Supports SDG 2</h2>
+
+            <p>
+                FoodShare supports the objective of Zero Hunger by
+                providing a digital platform through which donors
+                can share surplus food with receivers.
+            </p>
+
+            <p>
+                The platform makes it easier to discover available
+                food donations, submit requests and track donation
+                completion.
+            </p>
+
+            <p>
+                Through community participation, FoodShare aims to
+                improve access to surplus food and encourage
+                responsible food sharing.
+            </p>
+
+        </section>
+
+
+        <footer class="report-footer">
+
+            <h3>FoodShare</h3>
+
+            <p>Good Food. Good People. A Better World.</p>
+
+            <p>
+                Developed as a Full Stack Development SDG Capstone Project.
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>

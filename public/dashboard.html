@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodShare Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a href="/" class="brand">
+                🥗 Food<span>Share</span>
+            </a>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="#overview" class="nav-item active">
+                    <span>▦</span> Overview
+                </a>
+
+                <a href="#foodSection" class="nav-item">
+                    <span>🍱</span> Food Donations
+                </a>
+
+                <a href="#requestSection" class="nav-item">
+                    <span>📋</span> Food Requests
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+
+                    <div class="user-avatar">👤</div>
+
+                    <div>
+                        <strong id="sidebarName">User</strong>
+                        <small id="sidebarRole">Account</small>
+                    </div>
+
+                </div>
+
+                <button id="logoutButton" class="logout-button">
+                    ↪ Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content" id="dashboardContent" hidden>
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div>
+                    <span class="topbar-label">FOODSHARE MANAGEMENT</span>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="topbar-user">
+
+                    <span class="online-dot"></span>
+
+                    <span id="headerName">Welcome</span>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME -->
+
+            <section class="welcome-banner" id="overview">
+
+                <div>
+
+                    <span class="welcome-label">
+                        YOUR COMMUNITY IMPACT
+                    </span>
+
+                    <h2 id="dashboardWelcome">
+                        Welcome to FoodShare!
+                    </h2>
+
+                    <p id="dashboardDescription">
+                        Together we can reduce food waste.
+                    </p>
+
+                </div>
+
+                <div class="welcome-emoji">
+                    🌱
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">🍱</div>
+
+                    <p>Total Donations</p>
+
+                    <h2 id="totalDonations">0</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">📋</div>
+
+                    <p id="requestStatLabel">Food Requests</p>
+
+                    <h2 id="totalRequests">0</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">✅</div>
+
+                    <p id="statusStatLabel">Completed</p>
+
+                    <h2 id="completedDonations">0</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- DONOR SECTION -->
+
+            <section id="donorSection" hidden>
+
+                <div class="section-title" id="foodSection">
+
+                    <div>
+                        <span class="section-tag">DONOR PANEL</span>
+                        <h2>Manage Food Donations</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- ADD FOOD FORM -->
+
+                <div class="content-card">
+
+                    <h3>➕ Add New Food Donation</h3>
+
+                    <p class="card-description">
+                        Share your surplus food with people who need it.
+                    </p>
+
+                    <form id="donationForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-field">
+
+                                <label for="food_name">Food Name *</label>
+
+                                <input
+                                    type="text"
+                                    id="food_name"
+                                    name="food_name"
+                                    placeholder="Example: Fresh vegetables"
+                                    maxlength="100"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-field">
+
+                                <label for="quantity">Quantity *</label>
+
+                                <input
+                                    type="number"
+                                    id="quantity"
+                                    name="quantity"
+                                    placeholder="Example: 5"
+                                    min="0.01"
+                                    max="100000"
+                                    step="0.01"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-field">
+
+                                <label for="unit">Quantity Unit *</label>
+
+                                <select id="unit" name="unit" required>
+
+                                    <option value="">Select unit</option>
+
+                                    <option value="kg">Kilograms</option>
+
+                                    <option value="grams">Grams</option>
+
+                                    <option value="litres">Litres</option>
+
+                                    <option value="packets">Packets</option>
+
+                                    <option value="meals">Meals</option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-field">
+
+                                <label for="expiry_date">Expiry Date *</label>
+
+                                <input
+                                    type="date"
+                                    id="expiry_date"
+                                    name="expiry_date"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-field full-width">
+
+                                <label for="pickup_location">
+                                    Pickup Location *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="pickup_location"
+                                    name="pickup_location"
+                                    placeholder="Enter food collection location"
+                                    maxlength="200"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-field full-width">
+
+                                <label for="description">
+                                    Food Description
+                                </label>
+
+                                <textarea
+                                    id="description"
+                                    name="description"
+                                    rows="3"
+                                    maxlength="1000"
+                                    placeholder="Describe the food and its condition..."
+                                ></textarea>
+
+                            </div>
+
+
+                            <div class="form-field full-width">
+
+                                <label for="image">
+                                    Upload Food Image (Optional)
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="image"
+                                    name="image"
+                                    accept=".jpg,.jpeg,.png,.webp"
+                                >
+
+                                <small>
+                                    JPG, PNG or WEBP. Maximum 3 MB.
+                                </small>
+
+                                <img
+                                    id="imagePreview"
+                                    class="image-preview"
+                                    alt="Food image preview"
+                                    hidden
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div id="donationMessage" class="message"></div>
+
+                        <button type="submit" class="primary-button" id="donationButton">
+                            Publish Food Donation →
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- DONOR FOOD LIST -->
+
+                <div class="section-title">
+
+                    <div>
+                        <span class="section-tag">YOUR LISTINGS</span>
+                        <h2>My Food Donations</h2>
+                    </div>
+
+                    <button class="refresh-button" id="refreshDonations">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div id="myDonations" class="donation-grid">
+
+                    <p class="empty-state">Loading donations...</p>
+
+                </div>
+
+
+                <!-- RECEIVED REQUESTS -->
+
+                <div class="section-title" id="requestSection">
+
+                    <div>
+                        <span class="section-tag">RECEIVER ACTIVITY</span>
+                        <h2>Received Food Requests</h2>
+                    </div>
+
+                    <button class="refresh-button" id="refreshReceivedRequests">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div id="receivedRequests" class="request-list">
+
+                    <p class="empty-state">Loading requests...</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECEIVER SECTION -->
+
+            <section id="receiverSection" hidden>
+
+                <div class="section-title" id="foodSectionReceiver">
+
+                    <div>
+                        <span class="section-tag">RECEIVER PANEL</span>
+                        <h2>Discover Available Food</h2>
+                    </div>
+
+                    <button class="refresh-button" id="refreshAvailable">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+
+                <!-- SEARCH -->
+
+                <div class="search-box">
+
+                    <span>🔍</span>
+
+                    <input
+                        type="search"
+                        id="foodSearch"
+                        placeholder="Search food by name or location..."
+                    >
+
+                </div>
+
+
+                <!-- AVAILABLE FOOD -->
+
+                <div id="availableDonations" class="donation-grid">
+
+                    <p class="empty-state">Loading available food...</p>
+
+                </div>
+
+
+                <!-- MY REQUESTS -->
+
+                <div class="section-title" id="requestSectionReceiver">
+
+                    <div>
+                        <span class="section-tag">YOUR ACTIVITY</span>
+                        <h2>My Food Requests</h2>
+                    </div>
+
+                    <button class="refresh-button" id="refreshMyRequests">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div id="myRequests" class="request-list">
+
+                    <p class="empty-state">Loading requests...</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    © <span id="year"></span> FoodShare.
+                    Making every meal matter. 💚
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

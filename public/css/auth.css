@@ -1,0 +1,278 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #188653;
+    --dark: #17352a;
+    --text: #63736a;
+    --light: #eaf6ee;
+    --border: #e3ece5;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    color: var(--dark);
+    background: #f8fbf8;
+}
+
+a {
+    text-decoration: none;
+}
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* LEFT SIDE */
+
+.auth-visual {
+    background:
+        radial-gradient(circle at 85% 15%, #358c62, transparent 40%),
+        linear-gradient(140deg, #124d35, #188653);
+    color: white;
+    padding: 45px 9%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-visual::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    right: -180px;
+    bottom: -180px;
+}
+
+.auth-logo {
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.visual-content {
+    max-width: 540px;
+    position: relative;
+    z-index: 1;
+}
+
+.visual-tag {
+    background: rgba(255,255,255,0.15);
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.visual-content h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(38px, 5vw, 57px);
+    line-height: 1.2;
+    margin: 30px 0 20px;
+}
+
+.visual-content h1 span {
+    color: #b9efca;
+    display: block;
+}
+
+.visual-content > p {
+    color: #e0f2e6;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.visual-points {
+    margin-top: 35px;
+}
+
+.visual-points p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #f1fff4;
+}
+
+.visual-footer {
+    font-size: 13px;
+    color: #d6eddf;
+    position: relative;
+    z-index: 1;
+}
+
+/* RIGHT SIDE */
+
+.auth-form-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 7%;
+}
+
+.auth-form-box {
+    width: 100%;
+    max-width: 460px;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 35px;
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.form-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.form-heading p {
+    font-size: 14px;
+    color: var(--text);
+}
+
+form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 17px 0 7px;
+}
+
+form input,
+form select {
+    width: 100%;
+    height: 49px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    padding: 0 14px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--dark);
+    transition: 0.2s;
+}
+
+form input:focus,
+form select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(24,134,83,0.09);
+}
+
+form input::placeholder {
+    color: #a4b1a8;
+}
+
+.auth-button {
+    margin-top: 23px;
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 9px;
+    background: var(--green);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-button:hover {
+    background: #106b40;
+    transform: translateY(-2px);
+}
+
+.auth-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.form-switch {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.form-switch a {
+    color: var(--green);
+    font-weight: 800;
+}
+
+.form-message {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-message.error {
+    color: #dc2626;
+}
+
+.form-message.success {
+    color: #15803d;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        min-height: 400px;
+        padding: 35px 8%;
+    }
+
+    .auth-form-area {
+        padding: 45px 8%;
+    }
+
+    .visual-content h1 {
+        font-size: 39px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .auth-visual {
+        min-height: 350px;
+    }
+
+    .auth-form-area {
+        padding: 35px 6%;
+    }
+
+    .form-heading h2 {
+        font-size: 28px;
+    }
+
+}

@@ -1,0 +1,300 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f9f6;
+    color: #18372b;
+}
+
+.report-header {
+    background: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5ede6;
+    gap: 15px;
+}
+
+.brand {
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+    color: #188653;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.header-actions button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.print-btn {
+    background: #188653;
+    color: white;
+}
+
+.csv-btn {
+    background: #e7f4eb;
+    color: #188653;
+}
+
+.report-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.report-title {
+    margin-bottom: 30px;
+}
+
+.eyebrow,
+.sdg-banner span {
+    color: #188653;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.report-title h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin: 13px 0;
+}
+
+.report-title > p {
+    color: #75847a;
+    line-height: 1.7;
+}
+
+.generated-date {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.sdg-banner {
+    background: linear-gradient(110deg, #188653, #116b43);
+    color: white;
+    border-radius: 15px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.sdg-banner span {
+    color: #c5f0d3;
+}
+
+.sdg-banner h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.sdg-banner p {
+    color: #e4f4e8;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+.sdg-icon {
+    font-size: 65px;
+}
+
+.report-section {
+    margin-top: 42px;
+}
+
+.report-section h2 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.impact-card {
+    background: white;
+    border: 1px solid #e5ede6;
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.impact-card span {
+    font-size: 24px;
+}
+
+.impact-card p {
+    color: #75847a;
+    font-size: 12px;
+    margin-top: 13px;
+}
+
+.impact-card h3 {
+    font-size: 29px;
+    margin-top: 8px;
+}
+
+.section-description {
+    color: #75847a;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.quantity-table-wrapper {
+    background: white;
+    border: 1px solid #e5ede6;
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 17px;
+    text-align: left;
+    border-bottom: 1px solid #e5ede6;
+    font-size: 13px;
+}
+
+th {
+    background: #edf6ef;
+}
+
+.monthly-report {
+    background: white;
+    border: 1px solid #e5ede6;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.month-row {
+    margin-bottom: 19px;
+}
+
+.month-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.month-bar {
+    background: #edf2ed;
+    height: 11px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.month-fill {
+    background: #188653;
+    height: 100%;
+    border-radius: 20px;
+}
+
+.sdg-description {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e5ede6;
+    border-radius: 12px;
+}
+
+.sdg-description p {
+    color: #75847a;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.report-footer {
+    text-align: center;
+    padding: 45px 10px;
+    color: #75847a;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.report-footer h3 {
+    color: #188653;
+    font-size: 23px;
+}
+
+@media(max-width: 750px) {
+
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .report-title h1 {
+        font-size: 29px;
+    }
+
+    .sdg-banner {
+        padding: 24px;
+    }
+
+    .sdg-icon {
+        font-size: 40px;
+    }
+
+}
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .report-header {
+        padding: 10px 0;
+    }
+
+    .header-actions {
+        display: none;
+    }
+
+    .report-container {
+        margin: 15px auto;
+    }
+
+    .report-section,
+    .sdg-banner,
+    .impact-card,
+    .sdg-description {
+        break-inside: avoid;
+    }
+
+    .sdg-banner {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .report-footer {
+        padding: 20px;
+    }
+
+}

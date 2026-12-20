@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FoodShare | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- LOGIN SCREEN -->
+
+    <section id="loginScreen" class="login-screen">
+
+        <div class="login-card">
+
+            <div class="login-logo">🥗 FoodShare</div>
+
+            <span class="admin-label">ADMINISTRATION</span>
+
+            <h1>Welcome Back</h1>
+
+            <p>Sign in to manage your FoodShare platform.</p>
+
+            <form id="adminLoginForm">
+
+                <label for="adminEmail">Email Address</label>
+
+                <input type="email" id="adminEmail" placeholder="admin@example.com" required>
+
+                <label for="adminPassword">Password</label>
+
+                <input type="password" id="adminPassword" placeholder="Enter your password" required>
+
+                <p id="loginMessage" class="error-message"></p>
+
+                <button type="submit" id="loginButton">
+                    Sign In to Dashboard →
+                </button>
+
+            </form>
+
+            <a href="index.html" class="back-link">
+                ← Back to FoodShare
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+
+    <div id="adminDashboard" class="admin-layout" hidden>
+
+        <aside class="admin-sidebar">
+
+            <a href="admin.html" class="admin-brand">
+                🥗 Food<span>Share</span>
+            </a>
+
+            <div class="admin-sidebar-label">
+                ADMINISTRATION
+            </div>
+
+            <a href="#overview" class="admin-nav active">
+                ▦ Overview
+            </a>
+
+            <a href="#usersSection" class="admin-nav">
+                👥 Users
+            </a>
+
+            <a href="#donationsSection" class="admin-nav">
+                🍱 Donations
+            </a>
+
+            <a href="#requestsSection" class="admin-nav">
+                📋 Requests
+            </a>
+
+            <a href="#analyticsSection" class="admin-nav">
+                📊 Analytics
+            </a>
+            <a href="impact-report.html" class="admin-nav">
+                🌱 SDG Impact Report
+            </a>
+            <div class="admin-sidebar-bottom">
+
+                <p id="adminName">Administrator</p>
+
+                <button id="logoutButton">
+                    ↪ Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div>
+                    <span class="admin-label">PLATFORM MANAGEMENT</span>
+                    <h1>Admin Dashboard</h1>
+                </div>
+
+                <span class="admin-online">
+                    ● Administrator
+                </span>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+
+            <section id="overview">
+
+                <div class="admin-welcome">
+
+                    <div>
+                        <span>FOODSHARE CONTROL CENTER</span>
+
+                        <h2>Manage. Monitor. Make an Impact.</h2>
+
+                        <p>
+                            Monitor community food donations and
+                            help reduce food waste.
+                        </p>
+                    </div>
+
+                    <div class="admin-welcome-icon">🌱</div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="admin-stats">
+
+                    <div class="admin-stat-card">
+                        <span>👥</span>
+                        <p>Total Users</p>
+                        <h2 id="totalUsers">0</h2>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <span>🍱</span>
+                        <p>Total Donations</p>
+                        <h2 id="totalDonations">0</h2>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <span>📋</span>
+                        <p>Total Requests</p>
+                        <h2 id="totalRequests">0</h2>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <span>✅</span>
+                        <p>Completed Donations</p>
+                        <h2 id="completedDonations">0</h2>
+                    </div>
+
+                </div>
+
+
+                <div class="admin-stats secondary-stats">
+
+                    <div class="admin-stat-card">
+                        <p>Food Donors</p>
+                        <h2 id="totalDonors">0</h2>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <p>Food Receivers</p>
+                        <h2 id="totalReceivers">0</h2>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <p>Available Donations</p>
+                        <h2 id="availableDonations">0</h2>
+                    </div>
+
+                    <div class="admin-stat-card">
+                        <p>Pending Requests</p>
+                        <h2 id="pendingRequests">0</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- USERS -->
+
+            <section class="admin-section" id="usersSection">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <span>COMMUNITY</span>
+                        <h2>User Management</h2>
+                    </div>
+
+                    <button class="admin-refresh" id="refreshUsers">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div class="admin-table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTable">
+                            <tr>
+                                <td colspan="5">Loading users...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- DONATIONS -->
+
+            <section class="admin-section" id="donationsSection">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <span>FOOD MANAGEMENT</span>
+                        <h2>All Food Donations</h2>
+                    </div>
+
+                    <button class="admin-refresh" id="refreshDonations">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div class="admin-table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Food</th>
+                                <th>Donor</th>
+                                <th>Quantity</th>
+                                <th>Expiry</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="donationsTable">
+                            <tr>
+                                <td colspan="6">Loading donations...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- REQUESTS -->
+
+            <section class="admin-section" id="requestsSection">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <span>REQUEST MONITORING</span>
+                        <h2>Food Requests</h2>
+                    </div>
+
+
+                    <button class="admin-refresh" id="refreshRequests">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div class="admin-table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Food</th>
+                                <th>Donor</th>
+                                <th>Receiver</th>
+                                <th>Quantity</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="requestsTable">
+                            <tr>
+                                <td colspan="6">Loading requests...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS -->
+
+            <section class="admin-section" id="analyticsSection">
+
+                <div class="admin-section-heading">
+
+                    <div>
+                        <span>PERFORMANCE</span>
+                        <h2>Platform Analytics</h2>
+                    </div>
+
+                    <button class="admin-refresh" id="refreshAnalytics">
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+                <div class="chart-grid">
+
+                    <div class="chart-card">
+                        <h3>Monthly Food Donations</h3>
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Donation Status</h3>
+                        <canvas id="statusChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="admin-footer">
+                © <span id="currentYear"></span> FoodShare Admin Panel.
+                Built for a better community. 💚
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="js/admin.js"></script>
+
+</body>
+
+</html>

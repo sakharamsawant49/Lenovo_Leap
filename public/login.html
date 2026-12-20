@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | FoodShare</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="auth-page">
+
+        <div class="auth-visual">
+
+            <a href="/" class="auth-logo">🥗 FoodShare</a>
+
+            <div class="visual-content">
+
+                <span class="visual-tag">WELCOME BACK</span>
+
+                <h1>
+                    Together,
+                    <span>we make a difference.</span>
+                </h1>
+
+                <p>
+                    Log in to manage your food donations,
+                    discover available food and support
+                    your community.
+                </p>
+
+                <div class="visual-points">
+                    <p>💚 Share surplus food</p>
+                    <p>🤝 Help your community</p>
+                    <p>🌍 Support Zero Hunger</p>
+                </div>
+
+            </div>
+
+            <p class="visual-footer">
+                Every meal matters.
+            </p>
+
+        </div>
+
+
+        <div class="auth-form-area">
+
+            <div class="auth-form-box">
+
+                <a href="/" class="back-link">← Back to Home</a>
+
+                <div class="form-heading">
+
+                    <span class="section-label">WELCOME BACK</span>
+
+                    <h2>Login to FoodShare</h2>
+
+                    <p>
+                        Enter your account details to continue.
+                    </p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                        autocomplete="username"
+                    >
+
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+
+
+                    <div id="loginMessage" class="form-message"></div>
+
+
+                    <button type="submit" class="auth-button" id="loginButton">
+                        Login to Account →
+                    </button>
+
+                </form>
+
+
+                <p class="form-switch">
+                    Don't have an account?
+                    <a href="register.html">Create Account</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

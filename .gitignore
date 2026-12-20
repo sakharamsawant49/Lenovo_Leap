@@ -1,0 +1,5 @@
+node_modules/
+.env
+foodshare.db
+uploads/*
+!uploads/.gitkeep
